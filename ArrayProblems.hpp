@@ -502,13 +502,16 @@ public:
      * @time_complexity: O(n), where n is the number of elements in the array.
      * @space_complexity: O(n) for the hash map.
      */
-    vector<int> twoSum(vector<int>& nums, int target) {
+    vector<int> twoSum(vector<int> &nums, int target)
+    {
         unordered_map<int, int> mp;
 
-        for (int i = 0; i < nums.size(); i++) {
+        for (int i = 0; i < nums.size(); i++)
+        {
             int temp = target - nums[i];
 
-            if (mp.find(temp) != mp.end()) return {mp[temp], i};
+            if (mp.find(temp) != mp.end())
+                return {mp[temp], i};
 
             mp[nums[i]] = i;
         }
@@ -738,6 +741,57 @@ public:
             res.push_back(el1);
         if (el1 != el2 && verify2 > thresh)
             res.push_back(el2);
+
+        return res;
+    }
+
+    /*
+     * @brief Finds the maximum product of a contiguous subarray in an array.
+     * @param nums The array of integers.
+     * @return The maximum product of any contiguous subarray.
+     * @time_complexity: O(n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int maxProduct(vector<int> &nums)
+    {
+        int res = INT_MIN, start = 1, end = 1, n = nums.size();
+
+        for (int i = 0; i < n; i++)
+        {
+            if (start == 0)
+                start = 1;
+            if (end == 0)
+                end = 1;
+
+            start *= nums[i];
+            end *= nums[n - i - 1];
+            res = max(res, max(start, end));
+        }
+
+        return res;
+    }
+
+    /*
+     * @brief Finds the maximum score by selecting k cards from either end of an array.
+     * @param cardScore The array of integers representing card scores.
+     * @param k The number of cards to select.
+     * @return The maximum score achievable by selecting k cards.
+     * @time_complexity: O(k), where k is the number of cards to select.
+     * @space_complexity: O(1)
+     */
+    int maxScore(vector<int> &cardScore, int k)
+    {
+        int score = 0;
+        for (int i = 0; i < k; i++)
+            score += cardScore[i];
+
+        int res = score;
+        for (int i = 0; i < k; i++)
+        {
+            score -= cardScore[k - 1 - i];
+            score += cardScore[cardScore.size() - 1 - i];
+            res = max(res, score);
+        }
 
         return res;
     }

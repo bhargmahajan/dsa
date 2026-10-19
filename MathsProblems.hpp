@@ -226,6 +226,19 @@ public:
         return true;
     }
 
+    int countPrimes(int n)
+    {
+        int res = 0;
+
+        for (int i = 2; i < n; i++)
+        {
+            if (isPrime(i))
+                res++;
+        }
+
+        return res;
+    }
+
     /*
      * @brief Counts the number of prime numbers less than a given integer.
      * @param n The integer to count primes for.
