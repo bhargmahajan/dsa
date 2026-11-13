@@ -226,19 +226,6 @@ public:
         return true;
     }
 
-    int countPrimes(int n)
-    {
-        int res = 0;
-
-        for (int i = 2; i < n; i++)
-        {
-            if (isPrime(i))
-                res++;
-        }
-
-        return res;
-    }
-
     /*
      * @brief Counts the number of prime numbers less than a given integer.
      * @param n The integer to count primes for.
@@ -257,6 +244,42 @@ public:
         }
 
         return res;
+    }
+
+    /*
+     * @brief Counts the number of prime numbers less than a given integer using the Sieve of Eratosthenes.
+     * @param n The integer to count primes for.
+     * @return The number of prime numbers less than n.
+     * @time_complexity: O(n log log n), where n is the input integer.
+     * @space_complexity: O(n)
+     */
+    int countPrimes(int n)
+    {
+        if (n <= 2)
+            return 0;
+
+        vector<bool> isPrime(n, true);
+        isPrime[0] = isPrime[1] = false;
+
+        for (int i = 2; i * i < n; i++)
+        {
+            if (isPrime[i])
+            {
+                for (int j = i * i; j < n; j += i)
+                {
+                    isPrime[j] = false;
+                }
+            }
+        }
+
+        int count = 0;
+        for (int i = 2; i < n; i++)
+        {
+            if (isPrime[i])
+                count++;
+        }
+
+        return count;
     }
 
     /*
@@ -315,6 +338,90 @@ public:
             div.push_back(right[i]);
 
         return div;
+    }
+
+    /*
+     * @brief Calculates the integer square root of a non-negative integer.
+     * @param x The non-negative integer to find the square root for.
+     * @return The integer square root of x.
+     * @time_complexity: O(log(x)), where x is the input integer.
+     * @space_complexity: O(1)
+     */
+    int mySqrt(int x)
+    {
+        if (x < 2)
+            return x;
+
+        int l = 1, r = x / 2, res = 0;
+
+        while (l <= r)
+        {
+            int mid = (l + r) / 2;
+
+            if (mid <= x / mid)
+            {
+                res = mid;
+                l = mid + 1;
+            }
+            else
+                r = mid - 1;
+        }
+
+        return res;
+    }
+
+    /*
+     * @brief Helper function to check if mid raised to the power of n is equal to, less than, or greater than m.
+     * @param mid The base integer.
+     * @param n The exponent.
+     * @param m The target value.
+     * @return 1 if mid^n == m, 0 if mid^n < m, and 2 if mid^n > m.
+     * @time_complexity: O(n), where n is the exponent.
+     * @space_complexity: O(1)
+     */
+    int check(int mid, int n, int m)
+    {
+        long ans = 1;
+        for (int i = 1; i <= n; i++)
+        {
+            ans *= mid;
+
+            if (ans > m)
+                return 2;
+        }
+
+        if (ans == m)
+            return 1;
+
+        return 0;
+    }
+
+    /*
+     * @brief Finds the N-th root of an integer M.
+     * @param N The degree of the root.
+     * @param M The integer to find the root for.
+     * @return The N-th root of M if it exists, otherwise -1.
+     * @time_complexity: O(log(M) * N), where M is the input integer and N is the degree of the root.
+     * @space_complexity: O(1)
+     */
+    int NthRoot(int N, int M)
+    {
+        int l = 1, r = M;
+
+        while (l <= r)
+        {
+            int mid = (l + r) / 2;
+            int val = check(mid, N, M);
+
+            if (val == 1)
+                return mid;
+            else if (val == 0)
+                l = mid + 1;
+            else
+                r = mid - 1;
+        }
+
+        return -1;
     }
 };
 

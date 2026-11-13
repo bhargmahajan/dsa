@@ -871,6 +871,108 @@ public:
                 matrix[i][0] = 0;
         }
     }
+
+    /*
+     * @brief Finds the lower bound index of a target value in a sorted array.
+     * @param nums The sorted array of integers.
+     * @param x The target value to find the lower bound for.
+     * @return The index of the first element that is not less than x. If all elements are less than x, returns the size of the array.
+     * @time_complexity: O(log n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int lowerBound(vector<int> &nums, int x)
+    {
+        int l = 0, r = nums.size() - 1, ans = nums.size();
+        while (l <= r)
+        {
+            int mid = (l + r) / 2;
+
+            if (nums[mid] >= x)
+            {
+                ans = mid;
+                r = mid - 1;
+            }
+            else
+                l = mid + 1;
+        }
+
+        return ans;
+    }
+
+    /*
+     * @brief Finds the upper bound index of a target value in a sorted array.
+     * @param nums The sorted array of integers.
+     * @param x The target value to find the upper bound for.
+     * @return The index of the first element that is greater than x. If all elements are less than or equal to x, returns the size of the array.
+     * @time_complexity: O(log n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int upperBound(vector<int> &nums, int x)
+    {
+        int l = 0, r = nums.size() - 1, ans = nums.size();
+        while (l <= r)
+        {
+            int mid = (l + r) / 2;
+
+            if (nums[mid] > x)
+            {
+                ans = mid;
+                r = mid - 1;
+            }
+            else
+                l = mid + 1;
+        }
+
+        return ans;
+    }
+
+    /*
+     * @brief Finds the index at which a target value should be inserted in a sorted array to maintain the order.
+     * @param nums The sorted array of integers.
+     * @param target The target value to insert.
+     * @return The index at which the target value should be inserted.
+     * @time_complexity: O(log n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int searchInsert(vector<int> &nums, int target)
+    {
+        return lowerBound(nums, target);
+    }
+
+    /*
+     * @brief Finds the floor and ceil of a target value in a sorted array.
+     * @param nums The sorted array of integers.
+     * @param x The target value to find the floor and ceil for.
+     * @return A vector containing the floor and ceil values. If the floor or ceil does not exist, returns -1 for that value.
+     * @time_complexity: O(log n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    vector<int> getFloorAndCeil(vector<int> nums, int x)
+    {
+        int l = 0, r = nums.size() - 1, floor = -1, ceil = -1;
+        while (l <= r)
+        {
+            int mid = (l + r) / 2;
+
+            if (nums[mid] == x)
+            {
+                floor = ceil = nums[mid];
+                break;
+            }
+            else if (nums[mid] < x)
+            {
+                floor = nums[mid];
+                l = mid + 1;
+            }
+            else
+            {
+                ceil = nums[mid];
+                r = mid - 1;
+            }
+        }
+
+        return {floor, ceil};
+    }
 };
 
 #endif
