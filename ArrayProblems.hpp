@@ -973,6 +973,104 @@ public:
 
         return {floor, ceil};
     }
+
+    /*
+     * @brief Finds the length of the longest substring without repeating characters.
+     * @param s The input string.
+     * @return The length of the longest substring without repeating characters.
+     * @time_complexity: O(n), where n is the length of the string.
+     * @space_complexity: O(1) since the character set is limited to lowercase letters (26 characters).
+     */
+    int longestNonRepeatingSubstring(string &s)
+    {
+        int l = 0, res = 0;
+        vector<int> mp(26, 0);
+
+        for (int r = 0; r < s.size(); r++)
+        {
+            int ind = s[r] - 'a';
+
+            while (mp[ind])
+            {
+                int lInd = s[l] - 'a';
+
+                mp[lInd] = 0;
+                l++;
+            }
+
+            mp[ind] = 1;
+
+            res = max(res, r - l + 1);
+        }
+
+        return res;
+    }
+
+    /*
+     * @brief Finds the length of the longest contiguous subarray containing only 1's after flipping at most k 0's to 1's.
+     * @param nums The binary array (containing only 0's and 1's).
+     * @param k The maximum number of 0's that can be flipped to 1's.
+     * @return The length of the longest contiguous subarray containing only 1's after flipping at most k 0's.
+     * @time_complexity: O(n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int longestOnes(vector<int> &nums, int k)
+    {
+        int l = 0, res = 0, zeroes = 0;
+
+        for (int r = 0; r < nums.size(); r++)
+        {
+            if (nums[r] == 0)
+            {
+                zeroes++;
+
+                while (zeroes > k)
+                {
+                    if (nums[l] == 0)
+                        zeroes--;
+
+                    l++;
+                }
+            }
+
+            res = max(res, r - l + 1);
+        }
+
+        return res;
+    }
+
+    /*
+     * @brief Finds the total number of fruits that can be collected in a basket with at most two different types of fruits.
+     * @param fruits The array of integers representing the types of fruits.
+     * @return The total number of fruits that can be collected in a basket with at most two different types of fruits.
+     * @time_complexity: O(n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int totalFruits(vector<int> &fruits)
+    {
+        int res = 0, cnt = 0, flagCnt = 0, last = -1, scndLast = -1;
+
+        for (int f : fruits)
+        {
+            if (f == last || f == scndLast)
+                cnt++;
+            else
+                cnt = flagCnt + 1;
+
+            if (f == last)
+                flagCnt++;
+            else
+            {
+                scndLast = last;
+                last = f;
+                flagCnt = 1;
+            }
+
+            res = max(res, cnt);
+        }
+
+        return res;
+    }
 };
 
 #endif
