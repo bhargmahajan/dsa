@@ -975,35 +975,44 @@ public:
     }
 
     /*
-     * @brief Finds the length of the longest substring without repeating characters.
-     * @param s The input string.
-     * @return The length of the longest substring without repeating characters.
-     * @time_complexity: O(n), where n is the length of the string.
-     * @space_complexity: O(1) since the character set is limited to lowercase letters (26 characters).
+     * @brief Finds the starting and ending position of a target value in a sorted array.
+     * @param nums The sorted array of integers.
+     * @param target The target value to find the range for.
+     * @return A vector containing the starting and ending positions of the target value. If the target is not found, returns {-1, -1}.
+     * @time_complexity: O(log n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
      */
-    int longestNonRepeatingSubstring(string &s)
+    vector<int> searchRange(vector<int> &nums, int target)
     {
-        int l = 0, res = 0;
-        vector<int> mp(26, 0);
+        int l = lowerBound(nums, target);
+        if (l == nums.size() || nums[l] != target)
+            return {-1, -1};
 
-        for (int r = 0; r < s.size(); r++)
+        return {l, upperBound(nums, target) - 1};
+    }
+
+    /*
+     * @brief Finds a peak element in an array. A peak element is an element that is greater than its neighbors.
+     * @param arr The array of integers.
+     * @return The index of a peak element. If there are multiple peaks, returns the index of any one of them.
+     * @time_complexity: O(log n), where n is the number of elements in the array.
+     * @space_complexity: O(1)
+     */
+    int findPeakElement(vector<int> &arr)
+    {
+        int l = 0, r = arr.size() - 1;
+
+        while (l < r)
         {
-            int ind = s[r] - 'a';
+            int mid = (l + r) / 2;
 
-            while (mp[ind])
-            {
-                int lInd = s[l] - 'a';
-
-                mp[lInd] = 0;
-                l++;
-            }
-
-            mp[ind] = 1;
-
-            res = max(res, r - l + 1);
+            if (arr[mid] < arr[mid + 1])
+                l = mid + 1;
+            else
+                r = mid;
         }
 
-        return res;
+        return l;
     }
 
     /*

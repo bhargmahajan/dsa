@@ -161,9 +161,7 @@ class StringProblems
         vector<int> freq(256, 0);
 
         for (char c : s)
-        {
             freq[c]++;
-        }
 
         string ans = "";
         for (int i = 0; i < s.size(); i++)
@@ -188,6 +186,74 @@ class StringProblems
         }
         return ans;
     }
-};
+
+    /*
+     * @brief Finds the length of the longest substring without repeating characters.
+     * @param s The input string.
+     * @return The length of the longest substring without repeating characters.
+     * @time_complexity: O(n), where n is the length of the string.
+     * @space_complexity: O(1) since the character set is limited to lowercase letters (26 characters).
+     */
+    int longestNonRepeatingSubstring(string &s)
+    {
+        int l = 0, res = 0;
+        vector<int> mp(26, 0);
+
+        for (int r = 0; r < s.size(); r++)
+        {
+            int ind = s[r] - 'a';
+
+            while (mp[ind])
+            {
+                int lInd = s[l] - 'a';
+
+                mp[lInd] = 0;
+                l++;
+            }
+
+            mp[ind] = 1;
+
+            res = max(res, r - l + 1);
+        }
+
+        return res;
+    }
+
+    /*
+     * @brief Finds the length of the longest substring with at most k distinct characters.
+     * @param s The input string.
+     * @param k The maximum number of distinct characters allowed in the substring.
+     * @return The length of the longest substring with at most k distinct characters.
+     * @time_complexity: O(n), where n is the length of the string.
+     * @space_complexity: O(1) since the character set is limited to lowercase letters (26 characters).
+     */
+    int kDistinctChar(string &s, int k)
+    {
+        if (s.size() == 0 || k <= 0)
+        {
+            return 0;
+
+            int l = 0, res = 0;
+            unordered_map<char, int> mp;
+
+            for (int r = 0; r < s.size(); r++)
+            {
+                mp[s[r]++];
+
+                while (mp.size() > k)
+                {
+                    mp[s[l]]--;
+                    if (mp[s[l]] == 0)
+                        mp.erase(s[l]);
+
+                    l++;
+                }
+
+                res = max(res, r - l + 1);
+            }
+
+            return res;
+        }
+    };
 
 #endif
