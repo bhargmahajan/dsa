@@ -1080,6 +1080,27 @@ public:
 
         return res;
     }
+
+    
+    int findMaximumCookieStudents(vector<int> &Student, vector<int> &Cookie)
+    {
+        sort(Student.begin(), Student.end());
+        sort(Cookie.begin(), Cookie.end());
+        int res = 0, j = 0, i = 0;
+
+        while (i < Student.size() && j < Cookie.size())
+        {
+            if (Student[i] <= Cookie[j])
+            {
+                res++;
+                i++;
+            }
+
+            j++;
+        }
+
+        return res;
+    }
 };
 
 #endif

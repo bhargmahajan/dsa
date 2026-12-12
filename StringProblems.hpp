@@ -254,6 +254,38 @@ class StringProblems
 
             return res;
         }
-    };
+    }
+
+    /*
+     * @brief Removes the outermost parentheses of every primitive string in the input string.
+     * @param s The input string containing valid parentheses.
+     * @return The resulting string after removing the outermost parentheses of every primitive string.
+     * @time_complexity: O(n), where n is the length of the string.
+     * @space_complexity: O(1)
+     */
+    string removeOuterParentheses(string s)
+    {
+        string res = "";
+        int cnt = 0;
+
+        for (int i = 0; i < s.size(); i++)
+        {
+            if (s[i] == '(')
+            {
+                if (cnt != 0)
+                    res += s[i];
+                cnt++;
+            }
+            else if (s[i] == ')')
+            {
+                cnt--;
+                if (cnt != 0)
+                    res += s[i];
+            }
+        }
+
+        return res;
+    }
+};
 
 #endif
