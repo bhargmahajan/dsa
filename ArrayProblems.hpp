@@ -797,6 +797,98 @@ public:
     }
 
     /*
+     * @brief Finds the length of the longest substring containing the same character after replacing at most k characters.
+     * @param s The input string.
+     * @param k The maximum number of characters that can be replaced.
+     * @return The length of the longest substring with the same character after replacements.
+     * @time_complexity: O(n), where n is the length of the string.
+     * @space_complexity: O(1)
+     */
+    int characterReplacement(string s, int k)
+    {
+        int l = 0, maxFreq = 0, maxLen = 0;
+        vector<int> freq(26, 0);
+
+        for (int r = 0; r < s.size(); r++)
+        {
+            int ind = s[r] - 'A';
+            freq[ind]++;
+
+            maxFreq = max(maxFreq, freq[ind]);
+
+            int curLen = r - l + 1;
+            if (curLen - maxFreq > k)
+            {
+                freq[s[l] - 'A']--;
+                l++;
+            }
+
+            curLen = r - l + 1;
+            maxLen = max(maxLen, curLen);
+        }
+
+        return maxLen;
+    }
+
+    /*
+     * @brief Counts the number of substrings containing all three characters 'a', 'b', and 'c'.
+     * @param s The input string.
+     * @return The count of substrings containing all three characters.
+     * @time_complexity: O(n), where n is the length of the string.
+     * @space_complexity: O(1)
+     */
+    int numberOfSubstrings(string s)
+    {
+        vector<int> freq(3, 0);
+
+        int l = 0, cnt = 0, n = s.size();
+        for (int r = 0; r < n; r++)
+        {
+            freq[s[r] - 'a']++;
+
+            while (freq[0] > 0 && freq[1] > 0 && freq[2] > 0)
+            {
+                cnt += n - r;
+                freq[s[l] - 'a']--;
+                l++;
+            }
+        }
+
+        return cnt;
+    }
+
+    /*
+     * @brief Transforms an array into its rank representation.
+     * @param arr The array of integers.
+     * @return A new array where each element is replaced by its rank in the original array.
+     * @time_complexity: O(n log n), where n is the number of elements in the array.
+     * @space_complexity: O(n) for the sorted array and hash map.
+     */
+    vector<int> arrayRankTransform(vector<int> &arr)
+    {
+        vector<int> sortedArr = arr;
+        sort(sortedArr.begin(), sortedArr.end());
+
+        unordered_map<int, int> mp;
+        int rank = 1;
+
+        for (int i = 0; i < sortedArr.size(); i++)
+        {
+            if (mp.find(sortedArr[i]) == mp.end())
+            {
+                mp[sortedArr[i]] = rank;
+                rank++;
+            }
+        }
+
+        vector<int> ans;
+        for (int i = 0; i < arr.size(); i++)
+            ans.push_back(mp[arr[i]]);
+
+        return ans;
+    }
+
+    /*
      * @brief Rotates a square matrix by 90 degrees clockwise in place.
      * @param matrix The 2D vector representing the square matrix.
      * @time_complexity: O(n^2), where n is the number of rows (or columns) in the matrix.

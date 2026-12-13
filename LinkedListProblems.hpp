@@ -37,6 +37,37 @@ class LinkedListProblems {
 
         return head;
     }
+
+    ListNode *addTwoNumbers(ListNode *&linkedList1, ListNode *&linkedList2)
+    {
+        int carry = 0;
+        ListNode *res = new ListNode(0);
+        ListNode *temp = res;
+
+        while (linkedList1 || linkedList2 || carry > 0)
+        {
+            int sum = carry;
+
+            if (linkedList1)
+            {
+                sum += linkedList1->data;
+                linkedList1 = linkedList1->next;
+            }
+
+            if (linkedList2)
+            {
+                sum += linkedList2->data;
+                linkedList2 = linkedList2->next;
+            }
+
+            int dig = sum % 10;
+            carry = sum / 10;
+            temp->next = new ListNode(dig);
+            temp = temp->next;
+        }
+
+        return res->next;
+    }
 };
 
 #endif
