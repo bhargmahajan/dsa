@@ -889,6 +889,36 @@ public:
     }
 
     /*
+     * @brief Finds the length of the longest consecutive elements sequence in an array.
+     * @param nums The array of integers.
+     * @return The length of the longest consecutive elements sequence.
+     * @time_complexity: O(n), where n is the number of elements in the array.
+     * @space_complexity: O(n) for the hash set.
+     */
+    int longestConsecutive(vector<int> &nums)
+    {
+        unordered_set<int> numSet(nums.begin(), nums.end());
+
+        int res = 0;
+        for (int n : nums)
+        {
+            if (numSet.count(n - 1))
+                continue;
+
+            int curLen = 1, nextVal = n + 1;
+            while (numSet.count(nextVal))
+            {
+                curLen++;
+                nextVal++;
+            }
+
+            res = max(res, curLen);
+        }
+
+        return res;
+    }
+
+    /*
      * @brief Rotates a square matrix by 90 degrees clockwise in place.
      * @param matrix The 2D vector representing the square matrix.
      * @time_complexity: O(n^2), where n is the number of rows (or columns) in the matrix.
