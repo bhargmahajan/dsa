@@ -31,6 +31,46 @@ class DP
 
         return dp[n];
     }
+
+    /*
+     * @brief Robs houses in a linear manner.
+     * @param start The starting index of the houses to rob.
+     * @param end The ending index of the houses to rob.
+     * @param money The amount of money in each house.
+     * @return The maximum amount of money that can be robbed.
+     * @time_complexity: O(n)
+     * @space_complexity: O(1)
+     */
+    int robbery(int start, int end, vector<int> &money)
+    {
+        int cur = money[start], prev = 0;
+
+        for (int i = start + 1; i <= end; i++)
+        {
+            int skip = cur, take = money[i] + prev;
+
+            prev = cur;
+            cur = max(skip, take);
+        }
+
+        return cur;
+    }
+
+    /*
+     * @brief Robs houses in a circular manner.
+     * @param money The amount of money in each house.
+     * @return The maximum amount of money that can be robbed.
+     * @time_complexity: O(n)
+     * @space_complexity: O(1)
+     */
+    int houseRobber(vector<int> &money)
+    {
+        int n = money.size();
+        if (n == 1)
+            return money[0];
+
+        return max(robbery(0, n - 2, money), robbery(1, n - 1, money));
+    }
 };
 
 #endif

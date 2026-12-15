@@ -919,6 +919,37 @@ public:
     }
 
     /*
+     * @brief Finds the maximum number of non-overlapping meetings that can be scheduled.
+     * @param start The array of start times for the meetings.
+     * @param end The array of end times for the meetings.
+     * @return The maximum number of non-overlapping meetings that can be scheduled.
+     * @time_complexity: O(n log n), where n is the number of meetings (due to sorting).
+     * @space_complexity: O(n) for the vector of pairs.
+     */
+    int maxMeetings(vector<int> &start, vector<int> &end)
+    {
+        vector<pair<int, int>> meetings;
+        for (int i = 0; i < start.size(); i++)
+            meetings.push_back({end[i], start[i]});
+
+        sort(meetings.begin(), meetings.end());
+
+        int count = 0, lastEnd = -1;
+        for (auto it : meetings)
+        {
+            auto [curEnd, curStart] = it;
+
+            if (curStart > lastEnd)
+            {
+                count++;
+                lastEnd = curEnd;
+            }
+        }
+
+        return count;
+    }
+
+    /*
      * @brief Rotates a square matrix by 90 degrees clockwise in place.
      * @param matrix The 2D vector representing the square matrix.
      * @time_complexity: O(n^2), where n is the number of rows (or columns) in the matrix.
@@ -1203,8 +1234,7 @@ public:
         return res;
     }
 
-    
-    int findMaximumCookieStudents(vector<int> &Student, vector<int> &Cookie)
+        int findMaximumCookieStudents(vector<int> &Student, vector<int> &Cookie)
     {
         sort(Student.begin(), Student.end());
         sort(Cookie.begin(), Cookie.end());
