@@ -68,6 +68,35 @@ class LinkedListProblems {
 
         return res->next;
     }
+
+    /*
+     * @brief Rearranges a linked list such that all odd-indexed nodes are grouped together followed by the even-indexed nodes.
+     * @param head A reference to the pointer to the head node of the linked list.
+     * @return A pointer to the head node of the rearranged linked list.
+     * @time_complexity: O(n)
+     * @space_complexity: O(1)
+     */
+    ListNode *oddEvenList(ListNode *&head)
+    {
+        if (!head || !head->next)
+            return head;
+
+        ListNode *odd = head;
+        ListNode *even = head->next;
+        ListNode *eHead = even;
+        while (even && even->next)
+        {
+            odd->next = even->next;
+            odd = odd->next;
+
+            even->next = odd->next;
+            even = even->next;
+        }
+
+        odd->next = eHead;
+
+        return head;
+    }
 };
 
 #endif
