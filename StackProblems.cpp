@@ -88,6 +88,34 @@ class StackProblems
 
         return res;
     }
+
+    /*
+     * @brief Finds the next greater element for each element in nums1 based on nums2.
+     * @param nums1 The array of integers for which to find the next greater elements.
+     * @param nums2 The array of integers used to determine the next greater elements.
+     * @return A vector containing the next greater elements for each element in nums1.
+     * @time_complexity: O(n + m), where n is the size of nums1 and m is the size of nums2.
+     * @space_complexity: O(m) for the map and stack.
+     */
+    vector<int> nextGreaterElement(vector<int> &nums1, vector<int> &nums2)
+    {
+        unordered_map<int, int> mp;
+        stack<int> s;
+        for (int i = nums2.size() - 1; i >= 0; i--)
+        {
+            while (!s.empty() && s.top() <= nums2[i])
+                s.pop();
+
+            mp[nums2[i]] = s.empty() ? -1 : s.top();
+            s.push(nums2[i]);
+        }
+
+        vector<int> res;
+        for (int it : nums1)
+            res.push_back(mp[it]);
+
+        return res;
+    }
 };
 
 #endif
